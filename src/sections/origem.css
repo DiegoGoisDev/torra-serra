@@ -1,0 +1,22 @@
+/* Origem: o título grande centrado (o "abre de manhã" da referência) e a linha de dados. */
+.origem {
+  padding-top: clamp(40px, 7vw, 96px);
+  text-align: center;
+}
+
+.origem__rotulo {
+  margin-bottom: 28px;
+}
+
+.origem__titulo {
+  margin-inline: auto;
+}
+
+.origem__texto {
+  margin: clamp(24px, 3vw, 36px) auto 0;
+}
+
+.origem__dados {
+  margin-top: clamp(56px, 7vw, 96px);
+  text-align: left;
+}

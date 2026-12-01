@@ -1,0 +1,92 @@
+<!-- Cafés: a linha de origem, um cartão por pacote. O pacote é desenhado em CSS (componentes.css, .pacote): trocar o
+     nome, as notas ou a cor é editar este HTML. Preço que a marca ainda não deu fica em .preencher. -->
+<section class="secao claro cafes" id="cafes" aria-labelledby="cafes-titulo">
+  <div class="caixa">
+    <header class="cafes__topo">
+      <div>
+        <p class="rotulo" data-revelar>[ linha de origem · 250 g ]</p>
+        <h2 class="titulo cafes__titulo" id="cafes-titulo" data-revelar>Escolha pelo jeito<br />que você toma café.</h2>
+      </div>
+      <p class="apoio" data-revelar style="--atraso: 0.1s">
+        Do adocicado ao intenso: três cafés de origem, cada um com a torra que realça o que o grão tem de melhor.
+      </p>
+    </header>
+
+    <ul class="cafes__lista">
+      <li class="cafe" data-revelar>
+        <div class="cafe__vitrine cafe__vitrine--verde">
+          <span class="cafe__selo">Grão do mês</span>
+          <div class="pacote" aria-hidden="true">
+            <span class="pacote__valvula"></span>
+            <span class="pacote__etiqueta">
+              <svg class="pacote__serra" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M2 38 L20 10 L30 24 L40 6 L62 38 Z" /><circle cx="48" cy="12" r="4" /></svg>
+              <span class="pacote__marca">TORRA<br />SERRA</span>
+              <span class="pacote__origem">Mantiqueira</span>
+              <span class="pacote__notas">Caramelo · Castanha · Cítrico</span>
+            </span>
+            <span class="pacote__peso">250 g · grãos</span>
+          </div>
+        </div>
+        <div class="cafe__info">
+          <div class="cafe__linha">
+            <h3 class="cafe__nome">Mantiqueira</h3>
+            <span class="preencher">R$ [preço]</span>
+          </div>
+          <p class="cafe__notas">Caramelo, castanha e um final cítrico.</p>
+          <dl class="cafe__ficha">
+            <div><dt>Torra</dt><dd><span class="torra" aria-label="Torra média, 2 de 3"><i class="cheio"></i><i class="cheio"></i><i></i></span> Média</dd></div>
+            <div><dt>Formato</dt><dd>250 g em grãos</dd></div>
+          </dl>
+        </div>
+      </li>
+
+      <li class="cafe" data-revelar style="--atraso: 0.08s">
+        <div class="cafe__vitrine cafe__vitrine--preto">
+          <div class="pacote pacote--preto" aria-hidden="true">
+            <span class="pacote__valvula"></span>
+            <span class="pacote__gigante">TOR<br />RA<br />SER<br />RA</span>
+            <span class="pacote__selo">Cerrado Mineiro</span>
+            <span class="pacote__peso">250 g · moído</span>
+          </div>
+        </div>
+        <div class="cafe__info">
+          <div class="cafe__linha">
+            <h3 class="cafe__nome">Cerrado Mineiro</h3>
+            <span class="preencher">R$ [preço]</span>
+          </div>
+          <p class="cafe__notas">Chocolate amargo e melaço, corpo encorpado.</p>
+          <dl class="cafe__ficha">
+            <div><dt>Torra</dt><dd><span class="torra" aria-label="Torra escura, 3 de 3"><i class="cheio"></i><i class="cheio"></i><i class="cheio"></i></span> Escura</dd></div>
+            <div><dt>Formato</dt><dd>250 g moído</dd></div>
+          </dl>
+        </div>
+      </li>
+
+      <li class="cafe" data-revelar style="--atraso: 0.16s">
+        <div class="cafe__vitrine cafe__vitrine--kraft">
+          <span class="cafe__selo">Microlote</span>
+          <div class="pacote pacote--kraft" aria-hidden="true">
+            <span class="pacote__circulo">
+              <small>Microlote</small>
+              <span class="pacote__marca">Sul de<br />Minas</span>
+              <strong>Natural · 1.100 m</strong>
+            </span>
+            <span class="pacote__nome">TORRA SERRA</span>
+            <span class="pacote__peso">250 g · grãos</span>
+          </div>
+        </div>
+        <div class="cafe__info">
+          <div class="cafe__linha">
+            <h3 class="cafe__nome">Sul de Minas</h3>
+            <span class="preencher">R$ [preço]</span>
+          </div>
+          <p class="cafe__notas">Microlote de processo natural, colhido a 1.100 m.</p>
+          <dl class="cafe__ficha">
+            <div><dt>Processo</dt><dd>Natural</dd></div>
+            <div><dt>Formato</dt><dd>250 g em grãos</dd></div>
+          </dl>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

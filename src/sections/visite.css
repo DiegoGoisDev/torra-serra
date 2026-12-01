@@ -1,0 +1,134 @@
+/* Visite e rodapé: o fechamento em verde, com o nome gigante cortado no pé da página. */
+.visite {
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.visite__chamada {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.visite__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.botao--contorno {
+  padding: 0 26px;
+  background: transparent;
+  color: var(--cor-papel);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--cor-papel) 45%, transparent);
+}
+
+@media (hover: hover) {
+  .botao--contorno:hover {
+    background: color-mix(in srgb, var(--cor-papel) 10%, transparent);
+  }
+}
+
+.visite__info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: clamp(64px, 8vw, 112px);
+  border-top: 1px solid color-mix(in srgb, var(--cor-papel) 18%, transparent);
+}
+
+.visite__info > div {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 22px 18px 0 0;
+}
+
+.visite__info dt {
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  color: var(--cor-mostarda);
+}
+
+.visite__info dd {
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.rodape {
+  margin-top: clamp(72px, 9vw, 128px);
+  padding-top: 28px;
+  border-top: 1px solid color-mix(in srgb, var(--cor-papel) 18%, transparent);
+}
+
+.rodape__links {
+  display: flex;
+  gap: clamp(40px, 7vw, 120px);
+  flex-wrap: wrap;
+}
+
+.rodape__links div {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.rodape__links .rotulo {
+  margin-bottom: 4px;
+}
+
+.rodape__links a {
+  /* alvo de toque de 44 px sem mudar o desenho */
+  padding: 10px 0;
+  margin: -10px 0;
+  font-size: 0.95rem;
+  color: color-mix(in srgb, var(--cor-papel) 85%, transparent);
+}
+
+@media (hover: hover) {
+  .rodape__links a:hover {
+    color: var(--cor-papel);
+  }
+}
+
+.rodape__nota {
+  margin-top: 40px;
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  color: color-mix(in srgb, var(--cor-papel) 60%, transparent);
+}
+
+/* o nome gigante, cortado embaixo como na referência */
+.rodape__marca {
+  margin: 8px calc(-1 * var(--margem)) -0.24em;
+  font-family: var(--display);
+  font-size: 21.5vw;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 88;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--cor-papel-2);
+}
+
+@media (min-width: 1500px) {
+  .rodape__marca {
+    font-size: min(21.5vw, 340px);
+  }
+}
+
+@media (max-width: 900px) {
+  .visite__info {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .visite__info {
+    grid-template-columns: 1fr;
+  }
+}

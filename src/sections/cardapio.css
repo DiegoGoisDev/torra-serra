@@ -1,0 +1,120 @@
+/* Cardápio: uma folha creme sobre o creme mais fundo, como o cardápio impresso dos mockups. */
+.cardapio {
+  background: var(--cor-papel-3);
+  color: var(--cor-tinta);
+}
+
+.cardapio :focus-visible {
+  outline-color: var(--cor-tinta);
+}
+
+.cardapio__folha {
+  padding: clamp(40px, 6vw, 88px) clamp(20px, 5vw, 80px);
+  border-radius: calc(var(--raio) + 6px);
+  background: var(--cor-papel-2);
+  box-shadow: var(--sombra-cartao);
+}
+
+.cardapio__topo {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-bottom: clamp(40px, 5vw, 72px);
+  text-align: center;
+}
+
+.cardapio__serra {
+  width: 68px;
+  height: 42px;
+  color: var(--cor-verde);
+}
+
+.cardapio__grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(32px, 4vw, 64px);
+}
+
+.grupo__titulo {
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+  border-bottom: 2px solid var(--cor-tinta);
+  font-family: var(--display);
+  font-size: var(--t-subtitulo);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 92;
+  letter-spacing: -0.02em;
+  color: var(--cor-verde);
+}
+
+/* nome ....... preço, e a descrição embaixo */
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  column-gap: 10px;
+  row-gap: 4px;
+  padding: 12px 0;
+}
+
+.item::after {
+  content: '';
+  grid-column: 2;
+  grid-row: 1;
+  border-bottom: 1.5px dotted color-mix(in srgb, var(--cor-tinta) 40%, transparent);
+  transform: translateY(-4px);
+}
+
+.item__nome {
+  grid-column: 1;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.item__preco {
+  grid-column: 3;
+}
+
+.item__desc {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+  color: var(--cor-tinta-2);
+}
+
+.destaque {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 28px;
+  border-radius: 16px;
+}
+
+.destaque__titulo {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.destaque__texto {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--cor-papel) 82%, transparent);
+}
+
+@media (max-width: 1000px) {
+  .cardapio__grade {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cardapio {
+    padding-inline: 12px;
+  }
+
+  .cardapio__grade {
+    grid-template-columns: 1fr;
+  }
+}

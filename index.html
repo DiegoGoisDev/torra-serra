@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Torra Serra · Café de altitude</title>
+    <meta name="description" content="Café de altitude da Mantiqueira, do Cerrado e do Sul de Minas, torrado em pequenos lotes. Pacotes de 250 g, espresso bar e pedidos para levar." />
+    <meta name="theme-color" content="#2f68a0" />
+    <meta property="og:title" content="Torra Serra · Café de altitude" />
+    <meta property="og:description" content="Três origens de Minas. Uma torra sem pressa." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- primeira pintura: nunca a página crua. A cor da primeira tela liga aqui, antes de qualquer arquivo; a folha do
+         site vem em <link> (segura a pintura até chegar), nunca pelo JS. Ao trocar a paleta em tokens.css, troque
+         aqui as duas cores (a --cor-nevoa e a --cor-ceu-1). -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.style.backgroundColor = '#f3e6cf';
+        d.classList.add('js');
+      })();
+    </script>
+    <style>
+      body { margin: 0; }
+      /* a cena nasce só com a névoa: o main.js arma a entrada (as peças escondidas, as nuvens no lugar) e solta a trava */
+      html.js:not(.armada) .palco > *, html.js:not(.armada) .nav { visibility: hidden; }
+    </style>
+    <link rel="stylesheet" href="/src/styles/site.css" />
+    <link rel="preload" as="image" href="/img/sacos.webp" fetchpriority="high" />
+  </head>
+  <body>
+    <!-- @secao nav -->
+    <!-- @secao hero -->
+    <main>
+      <!-- @secao origem -->
+      <!-- @secao cafes -->
+      <!-- @secao cardapio -->
+      <!-- @secao levar -->
+      <!-- @secao visite -->
+    </main>
+    <div class="grao" aria-hidden="true"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

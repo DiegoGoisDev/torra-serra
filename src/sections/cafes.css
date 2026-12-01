@@ -1,0 +1,169 @@
+/* Cafés: três cartões, cada um com a vitrine (o pacote sobre a cor da embalagem) e a ficha embaixo. */
+.cafes {
+  padding-top: 0;
+}
+
+.cafes__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px 48px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.cafes__titulo {
+  margin-top: 18px;
+}
+
+.cafes__lista {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 1.6vw, 24px);
+}
+
+.cafe {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  box-shadow: inset 0 0 0 1px var(--cor-fio);
+  overflow: hidden;
+}
+
+.cafe__vitrine {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 4.2;
+  overflow: hidden;
+  /* o tamanho do pacote acompanha o cartão */
+  font-size: clamp(12px, 1.35vw, 19px);
+}
+
+.cafe__vitrine--verde {
+  background:
+    radial-gradient(70% 60% at 50% 30%, color-mix(in srgb, var(--cor-papel) 30%, transparent), transparent 70%),
+    var(--cor-papel-3);
+}
+
+.cafe__vitrine--preto {
+  background:
+    radial-gradient(70% 60% at 50% 30%, color-mix(in srgb, var(--cor-mostarda) 26%, transparent), transparent 70%),
+    var(--cor-verde);
+}
+
+.cafe__vitrine--kraft {
+  background:
+    radial-gradient(70% 60% at 50% 30%, color-mix(in srgb, var(--cor-papel) 50%, transparent), transparent 70%),
+    color-mix(in srgb, var(--cor-kraft) 35%, var(--cor-papel-2));
+}
+
+/* o pacote fica de pé, com sombra no chão, e se inclina um pouco com o mouse */
+.cafe .pacote {
+  transform: translateY(4%);
+  transition: transform 0.9s var(--suave);
+  filter: drop-shadow(0 1.6em 1.4em color-mix(in srgb, var(--cor-tinta) 28%, transparent));
+}
+
+@media (hover: hover) {
+  .cafe:hover .pacote {
+    transform: translateY(1%) rotate(-3deg);
+  }
+}
+
+.cafe__selo {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 1;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--cor-mostarda);
+  color: var(--cor-tinta);
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+}
+
+.cafe__info {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 22px 24px 26px;
+}
+
+.cafe__linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cafe__nome {
+  font-family: var(--display);
+  font-size: var(--t-subtitulo);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 92;
+  letter-spacing: -0.03em;
+}
+
+.cafe__notas {
+  color: var(--cor-tinta-2);
+  line-height: 1.5;
+}
+
+.cafe__ficha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 8px;
+  border-top: 1px solid var(--cor-fio);
+}
+
+.cafe__ficha > div {
+  display: grid;
+  gap: 6px;
+  padding-top: 14px;
+}
+
+.cafe__ficha dt {
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  color: var(--cor-tinta-2);
+}
+
+.cafe__ficha dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+/* nível da torra: três pontos, como no rótulo do pacote */
+.torra {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.torra i {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--cor-tinta);
+  border-radius: 50%;
+}
+
+.torra i.cheio {
+  background: var(--cor-tinta);
+}
+
+@media (max-width: 1000px) {
+  .cafes__lista {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .cafe__vitrine {
+    aspect-ratio: 4 / 3.4;
+    font-size: clamp(11px, 3.4vw, 16px);
+  }
+}

@@ -1,0 +1,6 @@
+/* Fontes livres (OFL, uso comercial liberado), pelo Fontsource. Os @import vêm antes de qualquer outra regra.
+   Bricolage Grotesque variável (o nome, os títulos: a letra das embalagens), Inter variável (textos e interface),
+   IBM Plex Mono 400 (HUD, rótulos entre colchetes, rodapé). */
+@import '@fontsource-variable/bricolage-grotesque/wdth.css';
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource/ibm-plex-mono/400.css';

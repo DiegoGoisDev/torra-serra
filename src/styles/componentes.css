@@ -1,0 +1,344 @@
+/* Peças comuns às seções depois do hero: a caixa de largura, o rótulo entre colchetes, os títulos, a linha de dados,
+   o pacote de café em CSS (o mesmo desenho dos mockups) e a revelação na rolagem. */
+
+/* ---------- seção e caixa ---------- */
+.secao {
+  position: relative;
+  padding: var(--secao) var(--margem);
+}
+
+.claro {
+  background: var(--cor-papel-2);
+  color: var(--cor-tinta);
+}
+
+.escuro {
+  background: var(--cor-verde);
+  color: var(--cor-papel);
+}
+
+.caixa {
+  width: 100%;
+  max-width: var(--largura);
+  margin-inline: auto;
+}
+
+/* ---------- texto ---------- */
+.rotulo {
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.02em;
+  color: var(--cor-tinta-2);
+}
+
+.escuro .rotulo {
+  color: var(--cor-mostarda);
+}
+
+.titulo {
+  font-family: var(--display);
+  font-size: var(--t-titulo);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 92;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.titulo--mega {
+  font-size: var(--t-mega);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+
+.titulo em {
+  font-style: normal;
+  color: var(--cor-verde);
+}
+
+.escuro .titulo em {
+  color: var(--cor-mostarda);
+}
+
+.apoio {
+  max-width: 46ch;
+  font-size: var(--t-texto);
+  line-height: 1.5;
+  color: var(--cor-tinta-2);
+  text-wrap: pretty;
+}
+
+.escuro .apoio {
+  color: color-mix(in srgb, var(--cor-papel) 78%, transparent);
+}
+
+/* placeholder de fato que a marca ainda não deu (preço, endereço, horário) */
+.preencher {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  letter-spacing: 0;
+  color: var(--cor-tinta-2);
+  white-space: nowrap;
+}
+
+.escuro .preencher {
+  color: color-mix(in srgb, var(--cor-papel) 70%, transparent);
+}
+
+/* ---------- linha de dados: rótulo em mono e valor embaixo, separados por fios ---------- */
+.dados {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border-top: 1px solid var(--cor-fio);
+  border-bottom: 1px solid var(--cor-fio);
+}
+
+.dado {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 22px 18px 24px;
+  border-left: 1px solid var(--cor-fio);
+}
+
+.dado:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.dado dt {
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.02em;
+  color: var(--cor-tinta-2);
+}
+
+.dado dd {
+  font-size: clamp(1.02rem, 1.35vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 1100px) {
+  .dados {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .dado:nth-child(3n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .dado:nth-child(n + 4) {
+    border-top: 1px solid var(--cor-fio);
+  }
+}
+
+@media (max-width: 760px) {
+  .dados {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dado,
+  .dado:nth-child(3n + 1) {
+    padding: 16px 0 18px 16px;
+    border-left: 1px solid var(--cor-fio);
+    border-top: 0;
+  }
+
+  .dado:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .dado:nth-child(n + 3) {
+    border-top: 1px solid var(--cor-fio);
+  }
+
+  .dado dd {
+    font-size: 1.02rem;
+  }
+}
+
+/* ---------- pacote de café (o desenho das embalagens dos mockups, em CSS) ----------
+   Tudo em em: o tamanho do pacote é o font-size dele. Variantes: --verde, --preto, --kraft. */
+.pacote {
+  --pac-cor: var(--cor-verde);
+  --pac-texto: var(--cor-papel-3);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 10em;
+  height: 17.3em;
+  border-radius: 0.33em 0.33em 0.73em 0.73em;
+  background: var(--pac-cor);
+  color: var(--pac-texto);
+  box-shadow:
+    inset -0.87em 0 1.33em rgb(0 0 0 / 0.2),
+    inset 0.6em 0 1em rgb(255 255 255 / 0.06);
+  font-family: var(--grotesca);
+}
+
+/* a solda serrilhada do topo e o furo da válvula */
+.pacote::before {
+  content: '';
+  width: 100%;
+  height: 1.13em;
+  border-radius: 0.33em 0.33em 0 0;
+  background: repeating-linear-gradient(90deg, rgb(0 0 0 / 0.18) 0 0.1em, rgb(255 255 255 / 0.06) 0.1em 0.23em);
+}
+
+.pacote__valvula {
+  width: 0.87em;
+  height: 0.87em;
+  margin-top: 0.73em;
+  border: 0.1em solid color-mix(in srgb, var(--cor-papel-3) 55%, transparent);
+  border-radius: 50%;
+}
+
+.pacote__etiqueta {
+  display: grid;
+  justify-items: center;
+  gap: 0.33em;
+  width: 7.33em;
+  margin-top: 1.1em;
+  padding: 0.87em 0.6em;
+  border-radius: 0.2em;
+  background: var(--cor-papel-2);
+  color: var(--cor-tinta);
+  text-align: center;
+}
+
+.pacote__serra {
+  width: 2.1em;
+  height: 1.3em;
+  color: var(--cor-verde);
+}
+
+.pacote__marca {
+  font-family: var(--display);
+  font-size: 1em;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.pacote__origem {
+  font-size: 0.4em;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.pacote__notas {
+  font-size: 0.4em;
+  line-height: 1.5;
+  color: var(--cor-tinta-2);
+}
+
+.pacote__peso {
+  margin-top: auto;
+  margin-bottom: 0.87em;
+  font-size: 0.43em;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.pacote--preto {
+  --pac-cor: var(--cor-tinta);
+  box-shadow:
+    inset -0.87em 0 1.33em rgb(0 0 0 / 0.35),
+    inset 0.6em 0 1em rgb(255 255 255 / 0.05);
+}
+
+.pacote__gigante {
+  margin-top: 1.33em;
+  font-family: var(--display);
+  font-size: 2.13em;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.pacote__selo {
+  margin-top: 0.9em;
+  padding: 0.27em 0.53em;
+  border-radius: 999px;
+  background: var(--cor-mostarda);
+  color: var(--cor-tinta);
+  font-size: 0.4em;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.pacote--kraft {
+  --pac-cor: var(--cor-kraft);
+  --pac-texto: var(--cor-tinta);
+}
+
+.pacote__circulo {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.2em;
+  width: 6.67em;
+  height: 6.67em;
+  margin-top: 1.6em;
+  border-radius: 50%;
+  background: var(--cor-papel-2);
+  text-align: center;
+}
+
+.pacote__circulo .pacote__marca {
+  font-size: 0.87em;
+}
+
+.pacote__circulo small {
+  font-size: 0.37em;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--cor-tinta-2);
+}
+
+.pacote__circulo strong {
+  font-size: 0.4em;
+  font-weight: 600;
+  color: var(--cor-verde);
+}
+
+.pacote--kraft .pacote__nome {
+  margin-top: 1.4em;
+  font-family: var(--display);
+  font-size: 0.56em;
+  font-weight: 800;
+}
+
+/* ---------- revelação na rolagem (motion/revelar.js) ----------
+   Só vale com JS e sem movimento reduzido: sem eles, tudo já aparece. */
+html.js [data-revelar] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.9s var(--suave),
+    transform 1.1s var(--suave);
+  transition-delay: var(--atraso, 0s);
+}
+
+html.js [data-revelar].revelado {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-revelar] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

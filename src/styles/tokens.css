@@ -1,0 +1,80 @@
+/* Design tokens da Torra Serra. Cores em papéis, nunca pelo nome: trocar a paleta é mudar este arquivo (e as duas
+   cores do script do <head> do index.html).
+   A identidade vem dos mockups (embalagens, copos, cardápio): verde da serra, café preto, kraft, mostarda e creme.
+   O céu do hero continua o céu da manhã: a ilha e as nuvens são fotos com a luz da manhã pela direita.
+   Contraste: no hero o texto é --cor-papel sobre o céu (a sombra de nuvem e a --sombra-texto seguram a leitura);
+   nas seções claras o texto é --cor-tinta sobre --cor-papel-2; nas seções verdes, --cor-papel sobre --cor-verde. */
+:root {
+  /* o céu, de cima para o horizonte */
+  --cor-ceu-1: #2f68a0;
+  --cor-ceu-2: #3f7bb2;
+  --cor-ceu-3: #76a2c8;
+  --cor-ceu-4: #bccbd4;
+  --cor-ceu-5: #eadac0;
+  --cor-nevoa: #f3e6cf; /* pé do céu, fundo da primeira tela, névoa da entrada */
+  --cor-sol: #ffe6bd; /* brilho do sol no canto de cima e clarão do horizonte */
+
+  /* a marca (mockups) */
+  --cor-papel: #faf5ea; /* nome, texto e botão do hero; texto sobre o verde */
+  --cor-papel-2: #f3ebdc; /* fundo das seções claras (o creme do cardápio), véu e muro da saída */
+  --cor-papel-3: #e8dcc6; /* creme mais fundo: cartões, fios, embalagem */
+  --cor-tinta: #1e1a16; /* café preto: texto, barra da nav, botões cheios */
+  --cor-tinta-2: #5a4e40; /* rótulos, notas e textos de apoio */
+  --cor-verde: #2f4a3a; /* verde da serra: seções escuras, títulos do cardápio */
+  --cor-verde-2: #3c5a48; /* verde de apoio (bordas e cartões sobre o verde) */
+  --cor-kraft: #b8946a; /* papel kraft: luva do copo, embalagem do microlote */
+  --cor-mostarda: #d9a441; /* destaque: selos, rótulos sobre o verde */
+  --cor-grao: #6b4a33; /* o grão torrado */
+  --cor-fio: color-mix(in srgb, var(--cor-tinta) 16%, transparent);
+
+  /* tons da cena: saem dos papéis acima, então acompanham qualquer paleta */
+  --cor-serra: color-mix(in srgb, var(--cor-ceu-3) 50%, var(--cor-verde) 18%);
+  --cor-clarao: color-mix(in srgb, var(--cor-sol) 55%, var(--cor-ceu-5));
+  --cor-bruma: color-mix(in srgb, var(--cor-nevoa) 70%, var(--cor-ceu-5));
+  --cor-bruma-funda: color-mix(in srgb, var(--cor-ceu-5) 80%, var(--cor-ceu-4));
+  --cor-bruma-frente: color-mix(in srgb, var(--cor-ceu-5) 70%, var(--cor-ceu-4));
+  --cor-bruma-pe: color-mix(in srgb, var(--cor-ceu-5) 85%, var(--cor-ceu-4));
+  --cor-nevoa-quente: color-mix(in srgb, var(--cor-nevoa) 50%, var(--cor-papel));
+  --cor-ceu-sombra: color-mix(in srgb, var(--cor-ceu-2) 60%, var(--cor-ceu-3));
+  --cor-sombra: color-mix(in srgb, var(--cor-tinta) 70%, var(--cor-ceu-1)); /* sombra de nuvem atrás do texto */
+  --cor-halo: var(--cor-tinta);
+
+  /* tipografia */
+  --display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --grotesca: 'Inter Variable', Inter, 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --t-marca: min(13.4vw, 25svh);
+  --t-mega: clamp(3rem, 8.4vw, 9rem); /* títulos de abertura de seção */
+  --t-titulo: clamp(2rem, 4.4vw, 4.4rem);
+  --t-subtitulo: clamp(1.35rem, 2vw, 1.9rem);
+  --t-texto: clamp(1rem, 1.3vw, 1.3rem);
+  --t-corpo: 1rem;
+  --t-nav: 0.9rem;
+  --t-hud: 0.78rem;
+  --t-micro: 0.74rem;
+
+  /* sombra do texto do hero (sempre da tinta) */
+  --sombra-texto: 0 1px 2px color-mix(in srgb, var(--cor-tinta) 32%, transparent),
+    0 2px 18px color-mix(in srgb, var(--cor-tinta) 55%, transparent);
+  --sombra-cartao: 0 30px 60px -30px color-mix(in srgb, var(--cor-tinta) 35%, transparent);
+
+  /* grade */
+  --margem: clamp(16px, 4vw, 64px);
+  --largura: 1280px;
+  --secao: clamp(72px, 9vw, 128px); /* respiro vertical entre seções */
+  --raio: 22px;
+
+  /* movimento */
+  --suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --t-marca: 17.5vw;
+    --t-texto: 1.02rem;
+    --t-hud: 0.75rem; /* 12 px: o mínimo de leitura no celular */
+    --t-micro: 0.75rem;
+    --t-nav: 0.8rem;
+  }
+}

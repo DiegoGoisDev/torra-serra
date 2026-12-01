@@ -1,0 +1,71 @@
+<!-- Para levar: o painel verde com os copos e a tela do app (o mockup "App — pedido").
+     A tela é demonstrativa: os botões de tamanho, leite e quantidade funcionam (motion/pedido.js), mas não fazem pedido.
+     O link do app fica href="#visite" até a marca mandar o endereço da loja de apps. -->
+<section class="secao claro levar" id="levar" aria-labelledby="levar-titulo">
+  <div class="caixa levar__painel escuro">
+    <div class="levar__texto">
+      <p class="rotulo" data-revelar>[ para levar ]</p>
+      <h2 class="titulo" id="levar-titulo" data-revelar>Peça no app,<br /><em>retire no balcão.</em></h2>
+      <p class="apoio" data-revelar style="--atraso: 0.08s">
+        Escolha o tamanho, o leite e o grão. O seu café sai no copo de papel com luva kraft e tampa preta, em 240 ml ou
+        350 ml.
+      </p>
+      <a class="botao levar__botao" href="#visite" data-revelar style="--atraso: 0.2s">Baixar o app<span class="botao__seta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" /></svg></span></a>
+    </div>
+
+    <div class="levar__cena">
+      <!-- copos dos mockups, em CSS -->
+      <div class="copo copo--grande" aria-hidden="true">
+        <span class="copo__tampa"></span>
+        <span class="copo__corpo">
+          <span class="copo__luva">
+            <svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M2 38 L20 10 L30 24 L40 6 L62 38 Z" /><circle cx="48" cy="12" r="4" /></svg>
+            <b>TORRA SERRA</b>
+            <small>Café de altitude</small>
+          </span>
+        </span>
+      </div>
+
+      <!-- tela do app: demonstração interativa -->
+      <form class="app" data-pedido aria-label="Exemplo do pedido pelo app" onsubmit="return false">
+        <div class="app__foto" aria-hidden="true">
+          <span class="xicara"><span class="xicara__cafe"></span><span class="xicara__alca"></span></span>
+          <span class="xicara__pires"></span>
+        </div>
+        <div class="app__corpo">
+          <div class="app__linha">
+            <p class="app__nome">Flat white</p>
+            <p class="preencher">R$ [preço]</p>
+          </div>
+          <p class="app__desc">Dose dupla, grão Mantiqueira</p>
+
+          <fieldset class="app__grupo">
+            <legend>Tamanho</legend>
+            <div class="app__opcoes">
+              <button type="button" class="chip" aria-pressed="false">P · 180 ml</button>
+              <button type="button" class="chip" aria-pressed="true">M · 240 ml</button>
+              <button type="button" class="chip" aria-pressed="false">G · 350 ml</button>
+            </div>
+          </fieldset>
+          <fieldset class="app__grupo">
+            <legend>Leite</legend>
+            <div class="app__opcoes">
+              <button type="button" class="chip" aria-pressed="true">Integral</button>
+              <button type="button" class="chip" aria-pressed="false">Aveia</button>
+              <button type="button" class="chip" aria-pressed="false">Sem lactose</button>
+            </div>
+          </fieldset>
+
+          <div class="app__acao">
+            <div class="quantidade">
+              <button type="button" data-qtd="-1" aria-label="Diminuir quantidade">−</button>
+              <output aria-live="polite" aria-label="Quantidade">1</output>
+              <button type="button" data-qtd="1" aria-label="Aumentar quantidade">+</button>
+            </div>
+            <button type="button" class="app__sacola">Adicionar à sacola</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

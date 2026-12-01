@@ -1,0 +1,49 @@
+<!-- Cardápio: o mesmo do mockup. Cada item é um <li class="item">: nome, preço e descrição (opcional).
+     Os preços ficam [preço] até a marca mandar. Grupo novo = um <div class="grupo"> novo. -->
+<section class="secao cardapio" id="cardapio" aria-labelledby="cardapio-titulo">
+  <div class="caixa cardapio__folha">
+    <header class="cardapio__topo">
+      <svg class="cardapio__serra" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true" data-revelar><path d="M2 38 L20 10 L30 24 L40 6 L62 38 Z" /><circle cx="48" cy="12" r="4" /></svg>
+      <h2 class="titulo titulo--mega" id="cardapio-titulo" data-revelar>Cardápio</h2>
+      <p class="rotulo" data-revelar style="--atraso: 0.08s">[ espresso bar · leites vegetais disponíveis ]</p>
+    </header>
+
+    <div class="cardapio__grade">
+      <div class="grupo" data-revelar>
+        <h3 class="grupo__titulo">Espresso</h3>
+        <ul>
+          <li class="item"><span class="item__nome">Espresso</span><span class="item__preco preencher">R$ [preço]</span><span class="item__desc">Dose curta, blend da casa</span></li>
+          <li class="item"><span class="item__nome">Macchiato</span><span class="item__preco preencher">R$ [preço]</span><span class="item__desc">Espresso com espuma de leite</span></li>
+          <li class="item"><span class="item__nome">Cappuccino</span><span class="item__preco preencher">R$ [preço]</span><span class="item__desc">Leite vaporizado e canela opcional</span></li>
+          <li class="item"><span class="item__nome">Flat white</span><span class="item__preco preencher">R$ [preço]</span><span class="item__desc">Dose dupla, microespuma fina</span></li>
+          <li class="item"><span class="item__nome">Mocha</span><span class="item__preco preencher">R$ [preço]</span><span class="item__desc">Espresso, chocolate e leite</span></li>
+        </ul>
+      </div>
+
+      <div class="grupo" data-revelar style="--atraso: 0.08s">
+        <h3 class="grupo__titulo">Filtrados</h3>
+        <ul>
+          <li class="item"><span class="item__nome">V60</span><span class="item__preco preencher">R$ [preço]</span><span class="item__desc">Grão do dia, preparo na hora</span></li>
+          <li class="item"><span class="item__nome">Prensa francesa</span><span class="item__preco preencher">R$ [preço]</span><span class="item__desc">Corpo intenso, para dois</span></li>
+          <li class="item"><span class="item__nome">Cold brew</span><span class="item__preco preencher">R$ [preço]</span><span class="item__desc">Extração a frio por 18 horas</span></li>
+          <li class="item"><span class="item__nome">Tônica com café</span><span class="item__preco preencher">R$ [preço]</span><span class="item__desc">Espresso sobre água tônica e laranja</span></li>
+        </ul>
+      </div>
+
+      <div class="grupo" data-revelar style="--atraso: 0.16s">
+        <h3 class="grupo__titulo">Para comer</h3>
+        <ul>
+          <li class="item"><span class="item__nome">Pão de queijo</span><span class="item__preco preencher">R$ [preço]</span></li>
+          <li class="item"><span class="item__nome">Bolo de fubá</span><span class="item__preco preencher">R$ [preço]</span></li>
+          <li class="item"><span class="item__nome">Croissant</span><span class="item__preco preencher">R$ [preço]</span></li>
+        </ul>
+
+        <aside class="destaque escuro" aria-label="Grão do mês">
+          <p class="rotulo">Grão do mês</p>
+          <p class="destaque__titulo">Mantiqueira,<br />torra média</p>
+          <p class="destaque__texto">Notas de caramelo, castanha e cítrico. Peça no filtrado ou leve o pacote de 250 g.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>

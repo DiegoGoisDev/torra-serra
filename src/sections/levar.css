@@ -1,0 +1,325 @@
+/* Para levar: painel verde arredondado (o "painel de foto" da referência), com o texto à esquerda e, à direita, o
+   copo dos mockups e a tela do app. */
+.levar__painel {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: clamp(40px, 5vw, 80px);
+  padding: clamp(36px, 6vw, 88px);
+  border-radius: calc(var(--raio) + 6px);
+  background:
+    radial-gradient(60% 70% at 85% 30%, color-mix(in srgb, var(--cor-verde-2) 90%, transparent), transparent 70%),
+    var(--cor-verde);
+  overflow: hidden;
+}
+
+.levar__texto {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+}
+
+.levar__pontos {
+  display: grid;
+  gap: 10px;
+}
+
+.levar__pontos li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.levar__pontos span {
+  padding: 7px 14px;
+  border: 1px solid color-mix(in srgb, var(--cor-papel) 28%, transparent);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--cor-papel) 88%, transparent);
+}
+
+.levar__botao {
+  margin-top: 6px;
+}
+
+.levar__cena {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: end;
+  min-height: 560px;
+}
+
+/* ---------- copo ---------- */
+.copo {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: clamp(140px, 13vw, 190px);
+  transform: rotate(-4deg);
+  transform-origin: bottom center;
+  filter: drop-shadow(0 30px 30px rgb(0 0 0 / 0.25));
+}
+
+.copo__tampa {
+  display: block;
+  height: 26px;
+  margin: 0 -6%;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, #2a241f 0 55%, #1e1a16 55%);
+}
+
+.copo__corpo {
+  display: grid;
+  align-items: center;
+  aspect-ratio: 1 / 1.5;
+  background: linear-gradient(90deg, var(--cor-papel-2) 70%, var(--cor-papel-3));
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+}
+
+.copo__luva {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 18% 0;
+  background: var(--cor-kraft);
+  color: var(--cor-papel);
+  text-align: center;
+}
+
+.copo__luva svg {
+  width: 30%;
+  height: auto;
+}
+
+.copo__luva b {
+  font-family: var(--display);
+  font-size: clamp(0.85rem, 1.15vw, 1.15rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.copo__luva small {
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---------- tela do app ---------- */
+.app {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 340px);
+  margin: 0;
+  border-radius: 34px;
+  background: var(--cor-papel-2);
+  color: var(--cor-tinta);
+  box-shadow:
+    0 0 0 8px #13110f,
+    0 40px 80px -20px rgb(0 0 0 / 0.5);
+  overflow: hidden;
+}
+
+.app .preencher {
+  color: var(--cor-tinta-2);
+}
+
+.app :focus-visible {
+  outline-color: var(--cor-tinta);
+}
+
+.app__foto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 180px;
+  background: color-mix(in srgb, var(--cor-verde) 92%, black);
+}
+
+.xicara {
+  position: relative;
+  width: 104px;
+  height: 84px;
+  margin-top: -10px;
+  border-radius: 6px 6px 52px 52px;
+  background: var(--cor-papel-2);
+}
+
+.xicara__cafe {
+  position: absolute;
+  top: -6px;
+  left: -4px;
+  right: -4px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid var(--cor-papel-2);
+  background: var(--cor-grao);
+}
+
+.xicara__alca {
+  position: absolute;
+  right: -30px;
+  top: 14px;
+  width: 34px;
+  height: 36px;
+  border: 8px solid var(--cor-papel-2);
+  border-left: 0;
+  border-radius: 0 18px 18px 0;
+}
+
+.xicara__pires {
+  position: absolute;
+  bottom: 34px;
+  width: 180px;
+  height: 14px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cor-papel-3) 85%, transparent);
+}
+
+.app__corpo {
+  display: grid;
+  gap: 12px;
+  padding: 20px 20px 22px;
+}
+
+.app__linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.app__nome {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.app__desc {
+  margin-top: -8px;
+  font-size: 0.85rem;
+  color: var(--cor-tinta-2);
+}
+
+.app__grupo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.app__grupo legend {
+  margin-bottom: 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cor-tinta-2);
+}
+
+.app__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1.5px solid color-mix(in srgb, var(--cor-kraft) 55%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--suave),
+    color 0.25s var(--suave);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--cor-tinta);
+  background: var(--cor-tinta);
+  color: var(--cor-papel);
+}
+
+.app__acao {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.quantidade {
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--cor-papel-3);
+}
+
+.quantidade button {
+  width: 40px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.quantidade output {
+  min-width: 18px;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.app__sacola {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cor-tinta);
+  color: var(--cor-papel);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app__sacola.adicionado {
+  background: var(--cor-verde);
+}
+
+@media (max-width: 1000px) {
+  .levar__painel {
+    grid-template-columns: 1fr;
+  }
+
+  .levar__cena {
+    justify-content: center;
+    min-height: 0;
+    padding-left: 18%;
+  }
+
+  .copo {
+    left: 0;
+    width: 34%;
+    max-width: 180px;
+  }
+}
+
+@media (max-width: 760px) {
+  .levar {
+    padding-inline: 12px;
+  }
+
+  .levar__painel {
+    padding: 36px 20px 28px;
+  }
+
+  .levar__cena {
+    padding-left: 0;
+    justify-content: center;
+  }
+
+  .copo {
+    display: none;
+  }
+}
